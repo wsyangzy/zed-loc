@@ -20,6 +20,8 @@ env:
 jobs:
   build-windows:
     runs-on: windows-latest
+    env:
+      CXXFLAGS: /MT
     strategy:
       matrix:
         backend: [vulkan]
@@ -52,6 +54,9 @@ jobs:
           repository: zed-industries/zed
           ref: ${{ inputs.branch || 'main' }}
           path: zed
+
+      - name: Install CMake
+        uses: lukka/get-cmake@latest
 
       - name: 替换
         run: python3 replace.py
@@ -369,13 +374,10 @@ jobs:
           files: |
             zed-windows.zip
             zed-linux-x86_64.deb
-            zed-linux-arm64.deb
             zed-linux-x86_64.tar.gz
-            zed-linux-arm64.tar.gz
             zed-macos-aarch64.dmg
             zed-macos-x86_64.dmg
             zed-remote-server-linux-x86_64.gz
-            zed-remote-server-linux-aarch64.gz
             zed-remote-server-macos-aarch64.gz
             zed-remote-server-macos-x86_64.gz
             sha256sums.txt

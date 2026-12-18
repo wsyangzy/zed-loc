@@ -9,6 +9,8 @@ on:
 jobs:
   build:
     runs-on: windows-latest
+    env:
+      CXXFLAGS: /MT
     strategy:
       matrix:
         backend: [vulkan, opengl]
@@ -40,6 +42,9 @@ jobs:
           repository: zed-industries/zed
           ref: main
           path: zed
+
+      - name: Install CMake
+        uses: lukka/get-cmake@latest
 
       - name: 设置 Python 3.10
         uses: actions/setup-python@v3

@@ -1,8 +1,9 @@
-import re
+import argparse
 import json
-import os
+import re
+from pathlib import Path
 
-# 注：只能在 Windows 系统运行！
+# 词条路径使用统一的 zed/... 形式，实际源码目录通过 --zed-dir 指定。
 # 定义文件路径列表
 input_file_paths = [
     # 使用正斜杠路径确保跨平台兼容性
@@ -316,6 +317,7 @@ input_file_paths = [
     r'zed\crates\recent_projects\src\disconnected_overlay.rs',
     r'zed\crates\recent_projects\src\recent_projects.rs',
     r'zed\crates\recent_projects\src\remote_servers.rs',
+    r'zed\crates\recent_projects\src\sidebar_recent_projects.rs',
     r'zed\crates\recent_projects\src\ssh_connections.rs',
     # refineable
     r'zed\crates\refineable\derive_refineable\src\derive_refineable.rs',
@@ -362,7 +364,7 @@ input_file_paths = [
     r'zed\crates\settings\src\settings_store.rs',
     # settings_ui 设置UI
     #r'zed\crates\settings_ui\src\appearance_settings_controls.rs',
-    #r'zed\crates\settings_ui\src\settings_ui.rs',
+    r'zed\crates\settings_ui\src\settings_ui.rs',
     r'zed\crates\settings_ui\src\page_data.rs',
     # snippet
     r'zed\crates\snippet\src\snippet.rs',
@@ -421,6 +423,22 @@ input_file_paths = [
     r'zed\crates\vim\src\mode_indicator.rs',
     r'zed\crates\vim\src\normal.rs',
     r'zed\crates\vim\src\surrounds.rs',
+    r'zed\crates\ui\src\components\project_empty_state.rs',
+    # status bar and editor controls
+    r'zed\crates\edit_prediction_ui\src\edit_prediction_button.rs',
+    r'zed\crates\encoding_selector\src\active_buffer_encoding.rs',
+    r'zed\crates\git_ui\src\blame_ui.rs',
+    r'zed\crates\git_ui\src\conflict_view.rs',
+    r'zed\crates\language_tools\src\lsp_button.rs',
+    r'zed\crates\line_ending_selector\src\line_ending_indicator.rs',
+    r'zed\crates\search\src\search_status_button.rs',
+    r'zed\crates\workspace\src\status_bar.rs',
+    # onboarding 新手引导
+    r'zed\crates\onboarding\src\base_keymap_picker.rs',
+    r'zed\crates\onboarding\src\basics_page.rs',
+    r'zed\crates\onboarding\src\multibuffer_hint.rs',
+    r'zed\crates\onboarding\src\onboarding.rs',
+    r'zed\crates\onboarding\src\theme_preview.rs',
     # welcome 欢迎
     r'zed\crates\welcome\src\base_keymap_picker.rs',
     r'zed\crates\welcome\src\multibuffer_hint.rs',
@@ -431,6 +449,7 @@ input_file_paths = [
     r'zed\crates\workspace\src\pane.rs',
     r'zed\crates\workspace\src\persistence.rs',
     r'zed\crates\workspace\src\theme_preview.rs',
+    r'zed\crates\workspace\src\welcome.rs',
     r'zed\crates\workspace\src\workspace.rs',
     r'zed\crates\worktree\src\worktree.rs',
     # worktree 工作树
@@ -448,37 +467,112 @@ input_file_paths = [
     r'zed\crates\zed\src\zed\quick_action_bar\repl_menu.rs',
     # zeta
     r'zed\crates\zeta\src\zeta.rs',
+    # Git、面板与设置子页面
+    r'zed\crates\git_ui\src\commit_modal.rs',
+    r'zed\crates\git_ui\src\commit_context_menu.rs',
+    r'zed\crates\git_ui\src\branch_diff.rs',
+    r'zed\crates\git_ui\src\git_panel\branch_mode.rs',
+    r'zed\crates\git_ui\src\clone.rs',
+    r'zed\crates\git_ui\src\commit_tooltip.rs',
+    r'zed\crates\git_ui\src\commit_view.rs',
+    r'zed\crates\git_ui\src\git_graph.rs',
+    r'zed\crates\git_ui\src\git_picker.rs',
+    r'zed\crates\git_ui\src\multi_diff_view.rs',
+    r'zed\crates\git_ui\src\repository_selector.rs',
+    r'zed\crates\git_ui\src\solo_diff_view.rs',
+    r'zed\crates\git_ui\src\text_diff_view.rs',
+    r'zed\crates\git_ui\src\staged_diff.rs',
+    r'zed\crates\git_ui\src\unstaged_diff.rs',
+    r'zed\crates\git_ui\src\stash_picker.rs',
+    r'zed\crates\workspace\src\dock.rs',
+    r'zed\crates\search\src\search_bar.rs',
+    r'zed\crates\notifications\src\status_toast.rs',
+    r'zed\crates\debugger_ui\src\dropdown_menus.rs',
+    r'zed\crates\debugger_ui\src\new_process_modal.rs',
+    r'zed\crates\debugger_ui\src\session\running\console.rs',
+    r'zed\crates\debugger_ui\src\session\running\memory_view.rs',
+    r'zed\crates\settings_ui\src\components\input_field.rs',
+    r'zed\crates\settings_ui\src\pages\audio_test_window.rs',
+    r'zed\crates\settings_ui\src\pages\edit_prediction_provider_setup.rs',
+    r'zed\crates\settings_ui\src\pages\external_agents_page.rs',
+    r'zed\crates\settings_ui\src\pages\feature_flags.rs',
+    r'zed\crates\settings_ui\src\pages\llm_providers_page.rs',
+    r'zed\crates\settings_ui\src\pages\mcp_servers_page.rs',
+    r'zed\crates\settings_ui\src\pages\sandbox_settings.rs',
+    r'zed\crates\settings_ui\src\pages\skills_setup.rs',
+    r'zed\crates\settings_ui\src\pages\skill_creator.rs',
+    r'zed\crates\settings_ui\src\pages\tool_permissions_setup.rs',
+    r'zed\crates\workspace\src\security_modal.rs',
+    r'zed\crates\ui\src\components\disclosure.rs',
+    r'zed\crates\ui\src\components\ai\configured_api_card.rs',
+    r'zed\crates\ui\src\components\ai\thread_item.rs',
+    r'zed\crates\ui\src\components\collab\update_button.rs',
+    # 调试器与编辑器控制菜单
+    r'zed\crates\debugger_ui\src\debugger_panel.rs',
+    r'zed\crates\debugger_ui\src\persistence.rs',
 ]
-output_file_path = 'string.json'
+def parse_arguments():
+    parser = argparse.ArgumentParser(description="Extract translatable strings from a Zed checkout.")
+    parser.add_argument(
+        "--zed-dir",
+        type=Path,
+        default=Path("zed"),
+        help="Path to the Zed source checkout (default: zed)",
+    )
+    parser.add_argument(
+        "--output",
+        type=Path,
+        default=Path("string.json"),
+        help="Path for the extracted JSON file (default: string.json)",
+    )
+    return parser.parse_args()
 
-# 初始化JSON数据
-json_data = {}
 
-# 遍历每个文件路径
-for input_file_path in input_file_paths:
-    
-    # 读取文件内容
-    if os.name != 'nt':  # 只非Windows系统下替换反斜杠
-        input_file_path = input_file_path.replace('\\', '/')
-    if not os.path.exists(input_file_path):
-        print(f"File not found: {input_file_path}, skipping.")
-        continue
+def relative_source_path(path):
+    normalized_path = Path(path.replace("\\", "/"))
+    if normalized_path.parts and normalized_path.parts[0].lower() == "zed":
+        return Path(*normalized_path.parts[1:])
+    return normalized_path
 
-    with open(input_file_path, 'r', encoding='utf-8') as file:
-        content = file.read()
 
-    # 先排除掉包含 "json_path:" 的行，然后再提取引号中的内容
-    filtered_content = re.sub(r'json_path:\s*".*?"', '', content)
+def extract_file_strings(source_path):
+    with source_path.open("r", encoding="utf-8") as source_file:
+        content = source_file.read()
 
-    # 使用正则提取引号中的字符串
-    pattern = r'"((?:\\.|[^"\\])*)"'  # 匹配引号中的字符串
-    matches = re.findall(pattern, filtered_content)
+    filtered_content = re.sub(r'json_path:\s*".*?"', "", content)
+    matches = re.findall(r'"((?:\\.|[^"\\])*)"', filtered_content)
+    return dict.fromkeys(matches, "")
 
-    # 构建JSON数据
-    json_data[os.path.normpath(input_file_path).replace('\\', '/')] = {match: "" for match in matches}
 
-# 将JSON数据写入文件
-with open(output_file_path, 'w', encoding='utf-8') as json_file:
-    json.dump(json_data, json_file, ensure_ascii=False, indent=4)
+def main():
+    arguments = parse_arguments()
+    zed_directory = arguments.zed_dir.expanduser().resolve()
+    output_path = arguments.output.expanduser()
+    json_data = {}
+    missing_files = []
 
-print(f'Successfully extracted strings to {output_file_path}')
+    for listed_path in input_file_paths:
+        relative_path = relative_source_path(listed_path)
+        source_path = zed_directory / relative_path
+        if not source_path.is_file():
+            missing_files.append(relative_path.as_posix())
+            continue
+
+        json_data[Path("zed", relative_path).as_posix()] = extract_file_strings(source_path)
+
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    with output_path.open("w", encoding="utf-8", newline="\n") as json_file:
+        json.dump(json_data, json_file, ensure_ascii=False, indent=4)
+        json_file.write("\n")
+
+    string_count = sum(len(strings) for strings in json_data.values())
+    print(f"Extracted {string_count} strings from {len(json_data)} files to {output_path}")
+    if missing_files:
+        print(f"Skipped {len(missing_files)} files that were not found under {zed_directory}")
+
+    if not json_data:
+        raise SystemExit("No Zed source files were found. Check --zed-dir.")
+
+
+if __name__ == "__main__":
+    main()

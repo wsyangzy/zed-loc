@@ -29,6 +29,8 @@ jobs:
   build-windows:
     needs: info-show
     runs-on: windows-latest
+    env:
+      CXXFLAGS: /MT
     strategy:
       matrix:
         backend: [vulkan]
@@ -61,6 +63,9 @@ jobs:
           repository: zed-industries/zed
           ref: ${{ inputs.branch }}
           path: zed
+
+      - name: Install CMake
+        uses: lukka/get-cmake@latest
 
       - name: 替换
         run: python3 replace.py
