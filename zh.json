@@ -1220,11 +1220,11 @@
     "Failed to update role": "更新角色失败",
     "Failed to remove member": "移除成员失败",
     "Failed to invite member": "邀请成员失败",
-    "Demote to Guest": "",
+    "Demote to Guest": "降级为访客",
     "Promote to Member": "",
     "Demote to Member": "",
-    "Promote to Admin": "",
-    "Remove from Channel": ""
+    "Promote to Admin": "提升为管理员",
+    "Remove from Channel": "从频道中移除"
   },
   "zed/crates/collab_ui/src/collab_panel/contact_finder.rs": {
     "Contacts": "联系人",
@@ -1255,6 +1255,7 @@
   "zed/crates/collab_ui/src/channel_view.rs": {
     "Channel Notes Opened": "频道笔记已打开",
     "Copy link to section": "复制到部分链接",
+    "Copy Link to Section": "复制章节链接",
     "Link copied to clipboard": "链接已复制到剪贴板",
     "read-only": "",
     "disconnected": "",
@@ -1315,7 +1316,8 @@
     "Failed to revoke access": "",
     "Expand Subchannels": "",
     "Collapse Subchannels": "",
-    "Open Notes": "",
+    "Open Notes": "打开笔记",
+    "Copy Channel Notes Link": "复制频道笔记链接",
     "Copy Channel Link": "复制频道链接",
     "New Subchannel": "新键子频道",
     "Rename": "重命名",
@@ -2332,7 +2334,8 @@
     "Not Installed": "未安装",
     "Show not installed extensions": "显示未安装扩展",
     "entries": "",
-    "extensions page": "扩展页"
+    "extensions page": "扩展页",
+    "Copy Author Info": "复制作者信息"
   },
   "zed/crates/feedback/src/feedback_modal.rs": {
     "Feedback failed to submit, see error log for details.": "提交反馈失败，请查看错误日志了解详情。",
@@ -6489,7 +6492,9 @@
     "Branch & Stash": "分支与贮藏",
     "Sign In": "登录",
     "User menu": "用户菜单",
-    "Panel Layout": "面板布局"
+    "Panel Layout": "面板布局",
+    "Classic": "经典",
+    "Agentic": "智能体模式"
   },
   "zed/crates/title_bar/src/window_controls.rs": {
     "Use WindowControl::new_close() for close control.": "使用 WindowControl::new_close() 以获取关闭控件。"
@@ -7481,7 +7486,31 @@
     "Project identified as open source, and you're sharing data.": "检测到这是开源项目，你正在共享数据。",
     "Project identified as open source, but you're not sharing data.": "检测到这是开源项目，但你未共享数据。",
     "Project not identified as open source. No data captured.": "未识别为开源项目，不会收集数据。",
-    "Project not identified as open source, and setting turned off.": "未识别为开源项目，且此设置已关闭。"
+    "Project not identified as open source, and setting turned off.": "未识别为开源项目，且此设置已关闭。",
+    "Eager": "急切",
+    "Subtle": "微妙",
+    "Privacy": "隐私",
+    "No data captured.": "未捕获数据。",
+    "Configure Excluded Files": "配置排除文件",
+    "View Docs": "查看文档",
+    "This file is excluded.": "此文件已排除。",
+    "Actions": "操作",
+    "Predict Edit at Cursor": "在光标处预测编辑",
+    "Rate Predictions": "评价预测",
+    "Copilot: Next Edit Suggestions": "Copilot：下一个编辑建议",
+    "Go to Copilot Settings": "前往 Copilot 设置",
+    "Sign Out": "退出登录",
+    "Sign In": "登录",
+    "Mercury": "Mercury",
+    "Free tier limit reached": "已达到免费版限额",
+    "Upgrade to a paid plan to continue using the service": "升级到付费方案以继续使用此服务",
+    "Switch organizations or configure another provider to use edit predictions": "切换组织或配置其他提供商以使用编辑预测",
+    "Upgrade to Pro": "升级到 Pro",
+    "Subscribe to increase your limit": "订阅以提高限额",
+    "Upgrade to Zed Pro or contact us.": "升级到 Zed Pro 或联系我们。",
+    "Check your payment status or contact us at billing-support@zed.dev to continue using this feature.": "请检查付款状态，或通过 billing-support@zed.dev 联系我们，以继续使用此功能。",
+    "Default": "默认",
+    "Experiment": "实验"
   },
   "zed/crates/encoding_selector/src/active_buffer_encoding.rs": {
     " (BOM)": "（BOM）",
@@ -7592,9 +7621,12 @@
   },
   "zed/crates/git_ui/src/git_graph.rs": {
     "Copy Tag": "复制标签",
+    "Copy Ref Name": "复制引用名称",
     "View Changes": "查看更改",
     "Toggle Folder": "展开或折叠文件夹",
-    "Unknown": "未知"
+    "Unknown": "未知",
+    "Custom Commands": "自定义命令",
+    "Learn More": "了解更多"
   },
   "zed/crates/git_ui/src/git_picker.rs": {
     "Branches": "分支",
@@ -7702,7 +7734,8 @@
     "Launch Custom": "启动自定义配置"
   },
   "zed/crates/debugger_ui/src/session/running/console.rs": {
-    "Evaluate an expression": "计算表达式"
+    "Evaluate an expression": "计算表达式",
+    "Watch Expression": "监视表达式"
   },
   "zed/crates/debugger_ui/src/session/running/memory_view.rs": {
     "Write to Selected Memory Range": "写入所选内存范围",
@@ -8117,5 +8150,123 @@
     "Lists all source files currently loaded and used by the debugger": "列出调试器当前加载和使用的所有源文件",
     "Provides an interactive terminal session within the debugging environment": "在调试环境中提供交互式终端会话",
     "Allows inspection of memory contents": "用于检查内存内容"
+  },
+  "zed/crates/ui/src/utils.rs": {
+    "Reveal in Finder": "在 Finder 中显示",
+    "Reveal in File Explorer": "在文件资源管理器中显示",
+    "Reveal in File Manager": "在文件管理器中显示"
+  },
+  "zed/crates/editor/src/element/header.rs": {
+    "Copy Path": "复制路径",
+    "Copy Relative Path": "复制相对路径",
+    "Reveal In Project Panel": "在项目面板中显示",
+    "Open in Terminal": "在终端中打开"
+  },
+  "zed/crates/sidebar/src/sidebar.rs": {
+    "Open Project in New Window": "在新窗口中打开项目",
+    "Switch Worktree…": "切换工作树…",
+    "Move Up": "上移",
+    "Move Down": "下移",
+    "Remove": "移除",
+    "Rename Title": "重命名标题",
+    "Regenerate Thread Title": "重新生成话题标题",
+    "Open Thread as Markdown": "以 Markdown 格式打开话题",
+    "Archive Thread": "归档话题"
+  },
+  "zed/crates/debugger_ui/src/session/running/variable_list.rs": {
+    "Copy Name": "复制名称",
+    "Copy Value": "复制值",
+    "Edit Value": "编辑值",
+    "Go To Memory": "转到内存",
+    "Watch Variable": "监视变量",
+    "Toggle Data Breakpoint": "切换数据断点",
+    "Remove Watch": "移除监视"
+  },
+  "zed/crates/editor/src/debugger_hover.rs": {
+    "Copy Value": "复制值",
+    "Copy as Expression": "复制为表达式",
+    "Add to Watch": "添加到监视"
+  },
+  "zed/crates/markdown_preview/src/markdown_preview_view.rs": {
+    "Copy": "复制",
+    "Copy as Markdown": "复制为 Markdown",
+    "Copy Link": "复制链接"
+  },
+  "zed/crates/agent_ui/src/message_editor.rs": {
+    "Cut": "剪切",
+    "Copy": "复制",
+    "Paste": "粘贴",
+    "Paste as Plain Text": "以纯文本粘贴"
+  },
+  "zed/crates/agent_ui/src/agent_panel.rs": {
+    "Current Thread": "当前话题",
+    "MCP Servers": "MCP 服务器",
+    "Context": "上下文",
+    "External Agents": "外部智能体",
+    "Regenerate Thread Title": "重新生成话题标题",
+    "Open Thread as Markdown": "以 Markdown 格式打开话题",
+    "Fork Thread": "派生话题",
+    "Add Server…": "添加服务器…",
+    "Install New Servers…": "安装新服务器…",
+    "Skills": "技能",
+    "Profiles": "配置文件",
+    "Settings": "设置",
+    "Toggle Threads Sidebar": "切换话题侧栏",
+    "Reauthenticate": "重新认证",
+    "Log Out": "退出登录",
+    "Reload Agent": "重新加载智能体",
+    "Zed Agent": "Zed 智能体",
+    "Terminal": "终端",
+    "Add More Agents": "添加更多智能体"
+  },
+  "zed/crates/agent_ui/src/config_options.rs": {
+    "Agent Options": "智能体选项"
+  },
+  "zed/crates/agent_ui/src/conversation_view/thread_view.rs": {
+    "Reset to Defaults": "重置为默认值",
+    "Save as Default": "保存为默认值",
+    "Enable Now": "立即启用",
+    "Enable and Don't Show Again": "立即启用且不再显示",
+    "Files & Directories": "文件和目录",
+    "Symbols": "符号",
+    "Threads": "话题",
+    "Image": "图像",
+    "Selection": "选择",
+    "Branch Diff": "分支差异",
+    "Copy This Agent Response": "复制此智能体回复",
+    "Scroll to Bottom": "滚动到底部",
+    "Scroll to Top": "滚动到顶部",
+    "Open Thread as Markdown": "以 Markdown 格式打开话题",
+    "Copy Link": "复制链接",
+    "Copy": "复制",
+    "Copy as Markdown": "复制为 Markdown",
+    "Speed": "速度",
+    "Standard": "标准",
+    "Default Speed and Usage": "默认速度和用量",
+    "Fast": "快速",
+    "Faster Responses  •  Higher Usage": "更快的响应  •  更高的用量",
+    "Ultrafast": "极速",
+    "Fastest Responses  •  Highest Usage": "最快的响应  •  最高的用量",
+    "Change Thinking Effort": "更改思考强度",
+    "Select Options…": "选择选项…",
+    "Apply": "应用"
+  },
+  "zed/crates/acp_tools/src/acp_tools.rs": {
+    "No active connections": "没有活动连接"
+  },
+  "zed/crates/keymap_editor/src/keymap_editor.rs": {
+    "Create": "创建",
+    "Copy Action": "复制操作"
+  },
+  "zed/crates/language_tools/src/highlights_tree_view.rs": {
+    "Text Highlights": "文本高亮",
+    "Syntax Tokens": "语法标记",
+    "Semantic Tokens": "语义标记"
+  },
+  "zed/crates/platform_title_bar/src/system_window_tabs.rs": {
+    "Close Tab": "关闭标签",
+    "Close Other Tabs": "关闭其他标签",
+    "Move Tab to New Window": "将标签移至新窗口",
+    "Show All Tabs": "显示所有标签"
   }
 }
