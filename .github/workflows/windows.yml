@@ -11,6 +11,8 @@ jobs:
     runs-on: windows-latest
     env:
       CXXFLAGS: /MT
+      RELEASE_CHANNEL: stable
+      ZED_RELEASE_CHANNEL: stable
     strategy:
       matrix:
         backend: [vulkan, opengl]
